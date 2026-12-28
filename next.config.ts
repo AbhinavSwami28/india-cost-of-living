@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/webp"],
+    // Default is 60s; city images are static, so cache optimized output for 30 days.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

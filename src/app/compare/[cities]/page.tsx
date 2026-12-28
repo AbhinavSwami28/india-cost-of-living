@@ -49,8 +49,8 @@ export async function generateStaticParams() {
   return params;
 }
 
-// On-demand pages cached for 1 hour
-export const revalidate = 3600;
+// On-demand pages cached for 24 hours (city data is static)
+export const revalidate = 86400;
 
 export default async function ComparisonPage({ params }: PageProps) {
   const { cities: citiesParam } = await params;
