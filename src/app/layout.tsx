@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ThemeProvider from "@/components/layout/ThemeProvider";
 import BackToTop from "@/components/layout/BackToTop";
+import Tracker from "@/components/layout/Tracker";
 import ErrorBoundary from "@/components/layout/ErrorBoundary";
 import "./globals.css";
 
@@ -101,6 +102,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <BackToTop />
+          <Tracker />
         </ThemeProvider>
 
         <Analytics />

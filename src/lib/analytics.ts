@@ -5,6 +5,25 @@ type GoatCounterWindow = Window & {
   goatcounter?: { count: (vars: { path: string; event?: boolean; title?: string }) => void };
 };
 
+// Own anonymous counter (/api/track, stored in Netlify Blobs). Fire-and-forget.
+function sendToCounter(payload: object) {
+  if (typeof window === "undefined") return;
+  try {
+    const body = JSON.stringify(payload);
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("/api/track", new Blob([body], { type: "text/plain" }));
+    } else {
+      fetch("/api/track", { method: "POST", body, keepalive: true });
+    }
+  } catch {
+    // Counter is best-effort.
+  }
+}
+
+export function sendPageview(path: string) {
+  sendToCounter({ type: "pageview", path });
+}
+
 export function trackEvent(action: string, params?: Record<string, string | number>) {
   try {
     track(action, params);
@@ -13,6 +32,8 @@ export function trackEvent(action: string, params?: Record<string, string | numb
   }
 
   if (typeof window === "undefined") return;
+
+  sendToCounter({ type: "event", name: action, params });
 
   if ("gtag" in window) {
     (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("event", action, params);
