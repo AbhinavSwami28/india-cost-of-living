@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { CityData } from "@/lib/types";
@@ -7,7 +8,7 @@ interface CityCardProps {
   city: CityData;
 }
 
-export default function CityCard({ city }: CityCardProps) {
+function CityCardImpl({ city }: CityCardProps) {
   const index = calculateCostIndex(city);
   const rent1bhk = getPriceByItem(city, "1 BHK in City Centre");
   const pgDouble = getPriceByItem(city, "PG - Double Sharing (with meals)");
@@ -15,6 +16,7 @@ export default function CityCard({ city }: CityCardProps) {
 
   return (
     <Link
+      prefetch={false}
       href={`/cost-of-living/${city.slug}/prices`}
       className="group block bg-white dark:bg-[#171717] rounded-xl border border-gray-200 dark:border-[#2a2a2a] hover:border-orange-300 dark:hover:border-orange-700 hover:shadow-lg transition-all duration-200 overflow-hidden"
     >
@@ -74,3 +76,6 @@ export default function CityCard({ city }: CityCardProps) {
     </Link>
   );
 }
+
+const CityCard = memo(CityCardImpl);
+export default CityCard;

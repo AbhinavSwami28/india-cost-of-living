@@ -83,6 +83,7 @@ export default function IndiaMap() {
           return (
             <Marker key={city.slug} coordinates={coords}>
               <Link
+                prefetch={false}
                 href={`/cost-of-living/${city.slug}/prices`}
                 aria-label={`View cost of living in ${city.name}`}
               >

@@ -12,7 +12,7 @@ function IndexBar({ city, index, color }: { city: CityData; index: number; color
   const hoverColor = color === "orange" ? "group-hover:text-orange-600" : "group-hover:text-blue-600";
 
   return (
-    <Link href={`/cost-of-living/${city.slug}/prices`} className="flex items-center gap-2 group">
+    <Link prefetch={false} href={`/cost-of-living/${city.slug}/prices`} className="flex items-center gap-2 group">
       <span className={`text-xs font-medium text-gray-700 w-20 shrink-0 ${hoverColor} transition-colors truncate`}>{city.name}</span>
       <div className="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
         <div className={`h-full bg-gradient-to-r ${gradientFrom} rounded-full`} style={{ width: `${Math.max(index, 10)}%` }} />
