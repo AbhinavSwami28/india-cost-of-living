@@ -2,41 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ComposableMap,
-  Geographies,
-  Geography,
-  Marker,
-} from "react-simple-maps";
 import { calculateCostIndex, formatPrice, cities } from "@/lib/data";
+import geo from "./indiaMapGeo.json";
 
-const INDIA_TOPO = "/india.topo.json";
-
-// City coordinates [lng, lat]
-const CITY_MARKERS: Record<string, [number, number]> = {
-  mumbai: [72.878, 19.076], delhi: [77.209, 28.614], bangalore: [77.595, 12.972],
-  chennai: [80.271, 13.083], hyderabad: [78.487, 17.385], pune: [73.857, 18.520],
-  kolkata: [88.364, 22.573], ahmedabad: [72.571, 23.023], jaipur: [75.787, 26.912],
-  lucknow: [80.946, 26.847], chandigarh: [76.779, 30.733], amritsar: [74.872, 31.634],
-  surat: [72.831, 21.170], indore: [75.858, 22.720], bhopal: [77.413, 23.260],
-  nagpur: [79.088, 21.146], coimbatore: [76.956, 11.017], kochi: [76.267, 9.931],
-  thiruvananthapuram: [76.937, 8.524], visakhapatnam: [83.219, 17.687],
-  vijayawada: [80.648, 16.506], mysuru: [76.639, 12.296], mangalore: [74.856, 12.914],
-  madurai: [78.120, 9.925], varanasi: [83.007, 25.318], agra: [78.008, 27.177],
-  kanpur: [80.332, 26.450], patna: [85.138, 25.609], ranchi: [85.310, 23.344],
-  bhubaneswar: [85.825, 20.296], guwahati: [91.736, 26.145], dehradun: [78.032, 30.317],
-  jodhpur: [73.024, 26.239], udaipur: [73.713, 24.585], goa: [73.828, 15.491],
-  raipur: [81.630, 21.251], siliguri: [88.395, 26.727],
-  gurgaon: [77.026, 28.460], noida: [77.391, 28.535],
-  "navi-mumbai": [73.018, 19.033], thane: [72.972, 19.218],
-  vadodara: [73.181, 22.307], nashik: [73.789, 19.997],
-  trichy: [78.704, 10.790], jamshedpur: [86.181, 22.804],
-  aurangabad: [75.343, 19.876], kolhapur: [74.243, 16.704],
-  "hubli-dharwad": [75.124, 15.367], warangal: [79.582, 17.965],
-  gwalior: [78.179, 26.218], prayagraj: [81.846, 25.435],
-  meerut: [77.706, 28.984], kota: [75.834, 25.213],
-  ludhiana: [75.857, 30.901],
+// Pre-computed with the same projection react-simple-maps used (see scripts/gen-india-map.mjs).
+const { paths: STATE_PATHS, markers: CITY_POINTS } = geo as unknown as {
+  paths: string[];
+  markers: Record<string, [number, number]>;
 };
+
+const MAP_CSS = `
+.india-map-state{fill:#e8ede8;stroke:#bbb;stroke-width:0.4px;outline:none}
+.dark .india-map-state{fill:#1a1a1a;stroke:#555}
+.india-map-state:hover{fill:#fde68a}
+`;
 
 export default function IndiaMap() {
   const [hovered, setHovered] = useState<string | null>(null);
@@ -48,40 +27,19 @@ export default function IndiaMap() {
       const rect = e.currentTarget.getBoundingClientRect();
       setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
     }}>
-      <ComposableMap
-        projection="geoMercator"
-        projectionConfig={{ rotate: [-83, 0, 0] as [number, number, number], scale: 850, center: [0, 23] as [number, number] }}
-        width={550}
-        height={580}
-        className="w-full h-auto max-w-lg mx-auto"
-      >
-        <Geographies geography={INDIA_TOPO}>
-          {({ geographies }) =>
-            geographies.map((geo) => (
-              <Geography
-                key={geo.rsmKey}
-                geography={geo}
-                fill="#e8ede8"
-                stroke="#bbb"
-                strokeWidth={0.4}
-                className="outline-none dark:fill-[#1a1a1a] dark:stroke-[#555] hover:dark:fill-[#2a2a2a]"
-                style={{
-                  default: { outline: "none" },
-                  hover: { fill: "#fde68a", outline: "none" },
-                  pressed: { outline: "none" },
-                }}
-              />
-            ))
-          }
-        </Geographies>
+      <svg viewBox="0 0 550 580" className="rsm-svg w-full h-auto max-w-lg mx-auto">
+        <style>{MAP_CSS}</style>
+        {STATE_PATHS.map((d, i) => (
+          <path key={i} d={d} className="india-map-state" />
+        ))}
 
         {cities.map((city) => {
-          const coords = CITY_MARKERS[city.slug];
+          const coords = CITY_POINTS[city.slug];
           if (!coords) return null;
           const isHovered = hovered === city.slug;
 
           return (
-            <Marker key={city.slug} coordinates={coords}>
+            <g key={city.slug} transform={`translate(${coords[0]}, ${coords[1]})`}>
               <Link
                 prefetch={false}
                 href={`/cost-of-living/${city.slug}/prices`}
@@ -103,10 +61,10 @@ export default function IndiaMap() {
                   />
                 </g>
               </Link>
-            </Marker>
+            </g>
           );
         })}
-      </ComposableMap>
+      </svg>
 
       {hoveredCity && (() => {
         const index = calculateCostIndex(hoveredCity);

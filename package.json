@@ -31,10 +31,12 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/react-simple-maps": "^3.0.6",
+    "d3-geo": "^2.0.2",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "playwright": "^1.58.2",
     "tailwindcss": "^4.1.18",
+    "topojson-client": "^3.1.0",
     "typescript": "^5"
   }
 }
