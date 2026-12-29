@@ -1,0 +1,9 @@
+[[headers]]
+  for = "/cities/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/india.topo.json"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
