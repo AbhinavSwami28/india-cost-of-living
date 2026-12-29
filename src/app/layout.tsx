@@ -64,6 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+  const goatCounterCode = process.env.NEXT_PUBLIC_GOATCOUNTER_CODE;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -104,6 +105,13 @@ export default function RootLayout({
 
         <Analytics />
         <SpeedInsights />
+        {goatCounterCode && (
+          <Script
+            src="https://gc.zgo.at/count.js"
+            data-goatcounter={`https://${goatCounterCode}.goatcounter.com/count`}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

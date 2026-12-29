@@ -60,7 +60,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <CitySelector />
-          <SalaryCheck cities={cities} />
+          <SalaryCheck />
         </div>
       </section>
 
@@ -69,7 +69,7 @@ export default function HomePage() {
         <div className="bg-white rounded-xl border border-gray-200 p-5 sm:p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900 mb-1">Interactive Map</h2>
           <p className="text-xs text-gray-500 mb-2">Click any city to open its full cost-of-living profile.</p>
-          <IndiaMap cities={cities} />
+          <IndiaMap />
         </div>
       </section>
 
@@ -86,7 +86,7 @@ export default function HomePage() {
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Explore Cities</h2>
           <p className="text-gray-500 mt-1 text-sm">Search or filter by state to find your city.</p>
         </div>
-        <CityExplorer cities={cities} />
+        <CityExplorer />
       </section>
 
       {/* SEO Content */}

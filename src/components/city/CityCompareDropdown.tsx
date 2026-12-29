@@ -1,8 +1,8 @@
 "use client";
 
-import { CityData } from "@/lib/types";
+type CityCompareItem = { name: string; slug: string; state: string };
 
-export default function CityCompareDropdown({ currentSlug, cities }: { currentSlug: string; cities: CityData[] }) {
+export default function CityCompareDropdown({ currentSlug, cities }: { currentSlug: string; cities: CityCompareItem[] }) {
   return (
     <select
       defaultValue=""

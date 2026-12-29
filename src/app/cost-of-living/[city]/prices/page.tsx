@@ -406,7 +406,7 @@ export default async function CityPage({ params }: PageProps) {
             <div className="bg-white dark:bg-[#171717] rounded-xl border border-gray-200 dark:border-[#2a2a2a] p-5 shadow-sm">
               <h3 className="font-bold text-gray-900 dark:text-white mb-3">Compare {city.name} with</h3>
               <div className="mb-3">
-                <CityCompareDropdown currentSlug={city.slug} cities={otherCities} />
+                <CityCompareDropdown currentSlug={city.slug} cities={otherCities.map(({ name, slug, state }) => ({ name, slug, state }))} />
               </div>
               <div className="space-y-1.5">
                 {otherCities.slice(0, 5).map((other) => (

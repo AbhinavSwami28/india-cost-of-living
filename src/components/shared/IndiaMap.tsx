@@ -8,8 +8,7 @@ import {
   Geography,
   Marker,
 } from "react-simple-maps";
-import { CityData } from "@/lib/types";
-import { calculateCostIndex, formatPrice } from "@/lib/data";
+import { calculateCostIndex, formatPrice, cities } from "@/lib/data";
 
 const INDIA_TOPO = "/india.topo.json";
 
@@ -39,7 +38,7 @@ const CITY_MARKERS: Record<string, [number, number]> = {
   ludhiana: [75.857, 30.901],
 };
 
-export default function IndiaMap({ cities }: { cities: CityData[] }) {
+export default function IndiaMap() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const hoveredCity = hovered ? cities.find((c) => c.slug === hovered) : null;

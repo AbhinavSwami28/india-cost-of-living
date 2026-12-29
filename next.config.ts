@@ -2,12 +2,12 @@ import type { NextConfig } from "next";
 
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://va.vercel-scripts.com https://gc.zgo.at",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https: blob:",
   "font-src 'self' https://fonts.gstatic.com",
   "frame-src https://docs.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com",
-  "connect-src 'self' https://pagead2.googlesyndication.com https://va.vercel-scripts.com https://vitals.vercel-insights.com",
+  "connect-src 'self' https://pagead2.googlesyndication.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://*.goatcounter.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://docs.google.com",

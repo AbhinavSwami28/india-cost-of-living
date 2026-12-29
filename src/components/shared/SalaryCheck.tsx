@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { CityData } from "@/lib/types";
-import { formatPrice } from "@/lib/data";
+import { formatPrice, cities } from "@/lib/data";
 import { affordabilityTier, TIER_CONFIG, getEstimatedMonthlyCost, type AffordabilityTier } from "@/lib/decisions";
 import { getProfileAccommodation, type ProfileKey } from "@/lib/budgetConfig";
 import { trackEvent } from "@/lib/analytics";
@@ -10,7 +9,7 @@ import ProfilePills from "@/components/ui/ProfilePills";
 import CentreToggle from "@/components/ui/CentreToggle";
 import ItemsPopover from "@/components/ui/ItemsPopover";
 
-export default function SalaryCheck({ cities }: { cities: CityData[] }) {
+export default function SalaryCheck() {
   const [salary, setSalary] = useState(0);
   const [selectedCity, setSelectedCity] = useState("");
   const [profile, setProfile] = useState<ProfileKey>("professional");

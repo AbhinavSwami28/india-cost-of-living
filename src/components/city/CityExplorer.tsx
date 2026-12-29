@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { CityData } from "@/lib/types";
-import { calculateCostIndex } from "@/lib/data";
+import { calculateCostIndex, cities } from "@/lib/data";
 import CityCard from "./CityCard";
 
 const STATES = [
@@ -13,7 +12,7 @@ const STATES = [
   "Tamil Nadu", "Telangana", "Uttar Pradesh", "Uttarakhand", "West Bengal",
 ] as const;
 
-export default function CityExplorer({ cities }: { cities: CityData[] }) {
+export default function CityExplorer() {
   const [search, setSearch] = useState("");
   const [state, setState] = useState("All States");
   const [sortBy, setSortBy] = useState("default");
