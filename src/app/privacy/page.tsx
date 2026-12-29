@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   const siteUrl = "https://costoflivingindia.com";
   const siteName = "Cost of Living India";
   const contactEmail = "swami.abhinav28@gmail.com";
-  const lastUpdated = "February 16, 2026";
+  const lastUpdated = "December 29, 2026";
 
   return (
     <div>
@@ -93,6 +93,15 @@ export default function PrivacyPage() {
                 Vercel&apos;s Privacy Policy
               </a>{" "}
               for details.
+            </p>
+
+            <h3 className="text-base font-semibold text-gray-800 mt-4 mb-2">Netlify and Our Own Counter</h3>
+            <p className="text-gray-600">
+              This website is hosted on Netlify, which may keep standard server logs for security and
+              operations. We also run a small counter of our own. It records anonymous totals only:
+              page views per city and comparison page, which tools are used, the visitor&apos;s country
+              (from Netlify&apos;s geolocation header), and daily visit counts. It does not store IP
+              addresses, cookies, or any user identifiers, and it skips known bots.
             </p>
           </section>
 
