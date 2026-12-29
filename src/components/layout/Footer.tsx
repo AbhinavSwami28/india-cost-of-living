@@ -133,7 +133,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} India Cost of Living. All rights reserved.
           </p>
           <p className="text-xs text-gray-600">
-            Prices are community-sourced averages and may vary. Last updated Jan 2027.
+            Prices are community-sourced averages and may vary. Last updated 1 Jan 2027.
           </p>
         </div>
       </div>
