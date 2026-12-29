@@ -30,7 +30,7 @@ def main():
     counts = {k: value(k) for k in keys()}
 
     def top(prefix, n=25):
-        rows = [(k[len(prefix):], v) for k, v in counts.items() if k.startswith(prefix)]
+        rows = [(k[len(prefix):] or "/", v) for k, v in counts.items() if k.startswith(prefix)]
         return sorted(rows, key=lambda r: -r[1])[:n]
 
     print("== Cities people look at (city pages + compare pages) ==")
