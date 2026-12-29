@@ -35,7 +35,7 @@ export default function HomePage() {
     "@type": "WebSite",
     name: "Cost of Living India",
     url: "https://costoflivingindia.com",
-    description: `Compare the cost of living across ${cities.length} Indian cities. Updated rent, PG, grocery, transport and utility prices for 2026.`,
+    description: `Compare the cost of living across ${cities.length} Indian cities. Updated rent, PG, grocery, transport and utility prices for 2027.`,
   };
 
   const faqJsonLd = {
@@ -106,7 +106,7 @@ export default function HomePage() {
               Our data covers {cities.length} major Indian cities across 7 categories — restaurants,
               groceries, transportation, utilities, apartment rent, PG accommodation, and lifestyle
               expenses — with 56+ individual price points per city. All prices are in Indian Rupees
-              (₹) and updated for 2026.
+              (₹) and updated for 2027.
             </p>
 
             <h3 className="text-lg font-semibold text-gray-900 pt-2">Rent &amp; Accommodation</h3>

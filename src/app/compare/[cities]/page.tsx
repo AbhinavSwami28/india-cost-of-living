@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!city1 || !city2) return {};
 
   return {
-    title: `${city1.name} vs ${city2.name} - Cost of Living Comparison 2026`,
+    title: `${city1.name} vs ${city2.name} - Cost of Living Comparison 2027`,
     description: `Compare cost of living between ${city1.name} and ${city2.name}. Side-by-side prices for rent, PG accommodation (double sharing, triple sharing, private room), groceries, transport, dining, and utilities. Edit prices to match your experience.`,
     keywords: [
       `${city1.name} vs ${city2.name} cost of living`,

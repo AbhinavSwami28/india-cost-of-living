@@ -16,7 +16,7 @@ export default function QuickStatsBar({ cityCount }: { cityCount: number }) {
             <div className="text-[11px] sm:text-sm text-gray-500">Categories</div>
           </div>
           <div className="text-center">
-            <div className="text-lg sm:text-2xl font-bold text-gray-900">2026</div>
+            <div className="text-lg sm:text-2xl font-bold text-gray-900">2027</div>
             <div className="text-[11px] sm:text-sm text-gray-500">Updated</div>
           </div>
         </div>

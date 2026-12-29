@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const rent1bhk = city.prices.find((p) => p.item === "1 BHK in City Centre");
 
   return {
-    title: `Cost of Living in ${city.name}, ${city.state} - Prices & Rent 2026`,
+    title: `Cost of Living in ${city.name}, ${city.state} - Prices & Rent 2027`,
     description: `Cost of living in ${city.name}: 1BHK rent from ${rent1bhk ? formatPrice(rent1bhk.price) : "N/A"}, PG double sharing from ${pgDouble ? formatPrice(pgDouble.price) : "N/A"}. Compare groceries, transport, dining, and utilities prices.`,
     keywords: [
       `cost of living in ${city.name}`,
@@ -36,13 +36,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `PG in ${city.name}`,
       `${city.name} grocery prices`,
       `double sharing PG ${city.name}`,
-      `${city.name} expenses 2026`,
+      `${city.name} expenses 2027`,
     ],
     alternates: {
       canonical: `/cost-of-living/${slug}/prices`,
     },
     openGraph: {
-      title: `Cost of Living in ${city.name} — Prices & Rent 2026`,
+      title: `Cost of Living in ${city.name} — Prices & Rent 2027`,
       description: `1BHK: ${rent1bhk ? formatPrice(rent1bhk.price) : "N/A"}/mo, PG: ${pgDouble ? formatPrice(pgDouble.price) : "N/A"}/mo. Full breakdown of ${city.name} expenses.`,
     },
   };
